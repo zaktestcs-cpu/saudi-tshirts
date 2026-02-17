@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saudi Pride Tees | ثياب الفخر السعودي</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #006C35;
+      --green-dark:  #004d26;
+      --green-light: #00833f;
+      --gold:        #C9A84C;
+      --gold-light:  #e8c96e;
+      --white:       #FFFFFF;
+      --off-white:   #F8F6F0;
+      --gray:        #6b7280;
+      --gray-light:  #f3f4f6;
+      --shadow:      0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg:   0 8px 40px rgba(0,0,0,0.15);
+      --radius:      14px;
+      --radius-sm:   8px;
+      --transition:  0.25s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--off-white);
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      box-shadow: 0 2px 12px rgba(0,108,53,0.3);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .nav-logo .emblem {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .nav-logo-text .brand-en {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+    }
+
+    .nav-logo-text .brand-ar {
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .cart-btn {
+      position: relative;
+      background: var(--gold);
+      color: var(--green-dark);
+      border: none;
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .cart-btn:hover {
+      background: var(--gold-light);
+      transform: scale(1.05);
+    }
+
+    .cart-count {
+      background: var(--green-dark);
+      color: var(--gold-light);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .cart-count.bump { transform: scale(1.5); }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, var(--green-light) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 90px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .flag { font-size: 0.9em; }
+
+    .hero-arabic {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-weight: 400;
+      opacity: 0.75;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      opacity: 0.8;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--green-dark);
+      padding: 15px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .hero-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.5);
+    }
+
+    .hero-scroll {
+      display: block;
+      margin-top: 50px;
+      opacity: 0.4;
+      font-size: 1.3rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    /* ── Features Strip ── */
+    .features {
+      background: var(--white);
+      border-bottom: 1px solid #e9e9e9;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .feature-item .icon {
+      font-size: 1.2rem;
+    }
+
+    /* ── Section Header ── */
+    .section-header {
+      text-align: center;
+      padding: 60px 5% 10px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* ── Product Grid ── */
+    .products {
+      padding: 32px 5% 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* T-shirt mockup */
+    .tshirt-mockup {
+      position: relative;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .tshirt-shape {
+      position: relative;
+      width: 140px;
+      height: 150px;
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,0.18));
+      transition: transform var(--transition);
+    }
+
+    .product-card:hover .tshirt-shape {
+      transform: scale(1.06) rotate(-1deg);
+    }
+
+    .tshirt-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tshirt-label {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      background: rgba(0,0,0,0.55);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .product-info {
+      padding: 16px 18px 18px;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+
+    .product-name-ar {
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .price .currency {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-right: 1px;
+    }
+
+    .add-btn {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      letter-spacing: 0.02em;
+    }
+
+    .add-btn:hover {
+      background: var(--green-light);
+      transform: scale(1.04);
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
+    }
+
+    .add-btn.added {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+
+    /* ── Why Us ── */
+    .why-us {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 60px 5%;
+      text-align: center;
+    }
+
+    .why-us .section-label { color: var(--gold-light); }
+    .why-us h2 { color: var(--white); margin-bottom: 10px; }
+    .why-us p { color: rgba(255,255,255,0.65); margin-bottom: 40px; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .why-card:hover {
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-4px);
+    }
+
+    .why-icon { font-size: 2rem; margin-bottom: 12px; }
+
+    .why-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--gold-light);
+    }
+
+    .why-card p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 0;
+    }
+
+    /* ── Cart Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #0d0d0d;
+      color: rgba(255,255,255,0.55);
+      padding: 48px 5% 28px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: start;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand .emblem { font-size: 1.6rem; }
+
+    .footer-brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-brand-name .ar {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .footer-tagline {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+      color: var(--white);
+    }
+
+    .social-link:hover {
+      background: var(--green);
+      transform: scale(1.12);
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .footer-bottom a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer-bottom a:hover { color: var(--gold-light); }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 60px 5% 60px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-social { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="emblem">🌴</span>
+    <span class="nav-logo-text">
+      <span class="brand-en">SAUDI PRIDE TEES</span>
+      <span class="brand-ar">ثياب الفخر السعودي</span>
+    </span>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#why">About</a></li>
+    </ul>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-badge">🇸🇦 New Collection 2025</div>
+  <h1>Wear Your Saudi Pride <span class="flag">🇸🇦</span></h1>
+  <p class="hero-arabic">ارتدِ فخرك السعودي</p>
+  <p class="hero-sub">Premium cotton tees celebrating the spirit, culture and vision of the Kingdom of Saudi Arabia.</p>
+  <a href="#products" class="hero-cta">Shop the Collection ↓</a>
+  <span class="hero-scroll">⬇</span>
+</section>
+
+<!-- ── Features Strip ── -->
+<div class="features">
+  <div class="feature-item"><span class="icon">🚚</span> Free Shipping KSA-wide</div>
+  <div class="feature-item"><span class="icon">🌿</span> 100% Premium Cotton</div>
+  <div class="feature-item"><span class="icon">🇸🇦</span> Saudi-Made Quality</div>
+  <div class="feature-item"><span class="icon">↩️</span> Easy 30-Day Returns</div>
+  <div class="feature-item"><span class="icon">✨</span> Embroidered Details</div>
+</div>
+
+<!-- ── Products ── -->
+<div class="section-header" id="products">
+  <span class="section-label">Our Collection</span>
+  <h2>Shop Saudi Pride Tees</h2>
+  <p>Each design celebrates the Kingdom's heritage, vision, and beauty.</p>
+</div>
+
+<section class="products">
+  <div class="product-grid" id="productGrid">
+    <!-- Dynamically rendered by JS -->
+  </div>
+</section>
+
+<!-- ── Why Us ── -->
+<section class="why-us" id="why">
+  <div class="section-label">Why Choose Us</div>
+  <h2>Crafted for Saudi Pride</h2>
+  <p>Every stitch tells the story of a great nation</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🪡</div>
+      <h3>Premium Fabric</h3>
+      <p>180gsm combed cotton for unmatched comfort all day long</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎨</div>
+      <h3>Unique Designs</h3>
+      <p>Exclusive Saudi-inspired artwork by local designers</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏭</div>
+      <h3>Saudi-Made</h3>
+      <p>Proudly manufactured and quality-checked in the Kingdom</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📦</div>
+      <h3>Fast Delivery</h3>
+      <p>Same-day dispatch for orders placed before 2 PM</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cart Toast ── -->
+<div class="toast" id="toast">✅ <span id="toastMsg">Added to cart!</span></div>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <span class="emblem">🌴</span>
+        <div class="footer-brand-name">
+          Saudi Pride Tees
+          <span class="ar">ثياب الفخر السعودي</span>
+        </div>
+      </div>
+      <p class="footer-tagline">
+        Celebrating Saudi Arabia's rich heritage and bold vision through premium-quality, locally-made apparel.
+        <br><br>
+        <span style="color:rgba(255,255,255,0.3);font-style:italic;">نحتفل بالإرث السعودي الغني من خلال الملابس المحلية الصنع</span>
+      </p>
+    </div>
+    <div class="footer-social">
+      <a href="#" class="social-link" title="Instagram">📸</a>
+      <a href="#" class="social-link" title="Twitter/X">𝕏</a>
+      <a href="#" class="social-link" title="TikTok">🎵</a>
+      <a href="#" class="social-link" title="Snapchat">👻</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Saudi Pride Tees · الرياض، المملكة العربية السعودية</span>
+    <span>
+      <a href="#">Privacy</a> ·
+      <a href="#">Terms</a> ·
+      <a href="#">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // ── Product Data ──
+  const products = [
+    {
+      id: 1,
+      name: "Classic Saudi Green",
+      nameAr: "الأخضر السعودي الكلاسيكي",
+      price: 149,
+      emoji: "🌿",
+      symbol: "☪",
+      bgColor: "#006C35",
+      textColor: "#FFFFFF",
+      accentColor: "#C9A84C",
+      badge: "Bestseller",
+    },
+    {
+      id: 2,
+      name: "Vision 2030",
+      nameAr: "رؤية ٢٠٣٠",
+      price: 169,
+      emoji: "🚀",
+      symbol: "2030",
+      bgColor: "#1a1a2e",
+      textColor: "#C9A84C",
+      accentColor: "#006C35",
+      badge: "New",
+    },
+    {
+      id: 3,
+      name: "Desert Vibes",
+      nameAr: "أجواء الصحراء",
+      price: 139,
+      emoji: "🏜",
+      symbol: "🐪",
+      bgColor: "#c2956a",
+      textColor: "#FFFFFF",
+      accentColor: "#006C35",
+      badge: null,
+    },
+    {
+      id: 4,
+      name: "Riyadh Nights",
+      nameAr: "ليالي الرياض",
+      price: 159,
+      emoji: "🌙",
+      symbol: "✦",
+      bgColor: "#0f0f23",
+      textColor: "#C9A84C",
+      accentColor: "#FFFFFF",
+      badge: "Popular",
+    },
+    {
+      id: 5,
+      name: "Saudi Falcon",
+      nameAr: "الصقر السعودي",
+      price: 179,
+      emoji: "🦅",
+      symbol: "〄",
+      bgColor: "#2d4a2d",
+      textColor: "#e8c96e",
+      accentColor: "#FFFFFF",
+      badge: "Limited",
+    },
+    {
+      id: 6,
+      name: "Kingdom Pride",
+      nameAr: "فخر المملكة",
+      price: 189,
+      emoji: "🇸🇦",
+      symbol: "♛",
+      bgColor: "#006C35",
+      textColor: "#FFFFFF",
+      accentColor: "#C9A84C",
+      badge: "Premium",
+    },
+  ];
+
+  let cartCount = 0;
+
+  // ── Render T-shirt SVG ──
+  function tshirtSVG(bgColor, textColor, symbol, emoji) {
+    return `
+      <svg class="tshirt-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="rgba(0,0,0,0.25)"/>
+          </filter>
+        </defs>
+        <!-- T-shirt body -->
+        <g filter="url(#shadow)">
+          <!-- Body -->
+          <path d="M55 55 L20 90 L45 100 L45 175 L155 175 L155 100 L180 90 L145 55 C130 55 120 48 100 48 C80 48 70 55 55 55 Z"
+            fill="${bgColor}" stroke="rgba(0,0,0,0.08)" stroke-width="1.5"/>
+          <!-- Collar -->
+          <path d="M145 55 Q100 75 55 55" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <!-- Sleeve lines -->
+          <line x1="30" y1="74" x2="52" y2="78" stroke="rgba(0,0,0,0.06)" stroke-width="1.5"/>
+          <line x1="170" y1="74" x2="148" y2="78" stroke="rgba(0,0,0,0.06)" stroke-width="1.5"/>
+          <!-- Highlight -->
+          <path d="M62 58 Q100 70 138 58 L138 110 Q100 118 62 110 Z" fill="rgba(255,255,255,0.05)"/>
+        </g>
+        <!-- Symbol text -->
+        <text x="100" y="118" text-anchor="middle" font-size="38" fill="${textColor}" font-family="serif" opacity="0.9">${symbol}</text>
+        <!-- Emoji -->
+        <text x="100" y="156" text-anchor="middle" font-size="18">${emoji}</text>
+      </svg>
+    `;
+  }
+
+  // ── Render Products ──
+  function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = products.map(p => `
+      <div class="product-card" id="card-${p.id}">
+        <div class="tshirt-mockup" style="background: linear-gradient(160deg, ${p.bgColor}18 0%, ${p.bgColor}30 100%);">
+          ${p.badge ? `<div class="badge-new">${p.badge}</div>` : ''}
+          <div class="tshirt-shape">
+            ${tshirtSVG(p.bgColor, p.textColor, p.symbol, p.emoji)}
+          </div>
+          <span class="tshirt-label">${p.emoji} Limited Stock</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-name-ar">${p.nameAr}</div>
+          <div class="product-footer">
+            <div class="price"><span class="currency">SAR</span>${p.price}</div>
+            <button class="add-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── Cart Logic ──
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    cartCount++;
+
+    // Update count
+    const countEl = document.getElementById('cartCount');
+    countEl.textContent = cartCount;
+    countEl.classList.add('bump');
+    setTimeout(() => countEl.classList.remove('bump'), 300);
+
+    // Temporarily change button
+    const btn = document.getElementById(`btn-${id}`);
+    const original = btn.textContent;
+    btn.textContent = '✓ Added!';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('added');
+    }, 1800);
+
+    // Show toast
+    document.getElementById('toastMsg').textContent = `"${product.name}" added to cart!`;
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  function toggleCart() {
+    const toast = document.getElementById('toast');
+    if (cartCount === 0) {
+      document.getElementById('toastMsg').textContent = 'Your cart is empty — start shopping!';
+    } else {
+      document.getElementById('toastMsg').textContent = `${cartCount} item${cartCount > 1 ? 's' : ''} in your cart`;
+    }
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  // ── Init ──
+  renderProducts();
+</script>
+</body>
+</html>
